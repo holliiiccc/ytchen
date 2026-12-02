@@ -89,6 +89,14 @@ body.nielsen-case { font-size: 16px; line-height: 1.6; }
   border-radius: 8px;
 }
 
+.nielsen-case:not(.sms-case) .image-open:has(> .comparison-still) {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+}
+.nielsen-case:not(.sms-case) .image-open > .comparison-still { aspect-ratio: auto; }
+.nielsen-case:not(.sms-case) .publisher-focus .image-open { aspect-ratio: 3; }
+
 .nielsen-case:not(.sms-case) .reporting-comparison > figure:first-child {
   width: 100%;
   margin-inline: auto;
