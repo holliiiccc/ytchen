@@ -8,7 +8,55 @@
 }
 
 .audience-title .hero-intro {
-  max-width: 900px;
+  max-width: 1100px;
+}
+
+.audience-case .story-list,
+.audience-case .chapter > ul,
+.audience-case .delivery-band ul {
+  padding-left: 24px;
+  margin-block: 24px;
+}
+
+.audience-case .story-list li + li,
+.audience-case .chapter > ul li + li,
+.audience-case .delivery-band ul li + li {
+  margin-top: 12px;
+}
+
+.audience-decisions {
+  list-style: none;
+  counter-reset: decision;
+  padding: 0;
+  margin: 32px 0;
+}
+
+.audience-decisions > li {
+  counter-increment: decision;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+}
+
+.audience-decisions h3 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.audience-decisions h3::before {
+  content: '0' counter(decision) ' / ';
+  color: var(--olive-700);
+  font-size: 14px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.audience-decisions p {
+  margin-top: 16px;
+}
+
+.audience-decisions .comparison-grid,
+.audience-decisions .advanced-flow-video {
+  margin-top: 24px;
 }
 
 .audience-hero {
@@ -171,6 +219,10 @@
 }
 
 @media (max-width: 700px) {
+  .audience-decisions h3 {
+    font-size: 21px;
+  }
+
   .audience-hero {
     padding-block: 16px 24px;
   }

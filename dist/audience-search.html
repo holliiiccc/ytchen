@@ -8,7 +8,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/lato-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261104-nav"><link rel="stylesheet" href="nielsen-planning.css?v=20261202-approved"><link rel="stylesheet" href="audience-search.css?v=20261203-published">
+<link rel="stylesheet" href="style.css?v=20261104-nav"><link rel="stylesheet" href="nielsen-planning.css?v=20261203-case-hero-wide-3"><link rel="stylesheet" href="audience-search.css?v=20261203-case-hero-wide-3">
 <script src="app.js" defer></script><script src="audience-search-media.js" defer></script>
 </head>
 <body class="nielsen-case audience-case">
@@ -20,7 +20,7 @@
 
 
 
-<header id="top" class="hero wrap audience-title">
+<header id="top" class="hero wrap audience-title case-hero">
   <p class="eyebrow">ActiveCampaign · B2B SaaS · AI search</p>
   <h1 id="title">Turning a hidden feature into #1-clicked AI agent at launch</h1>
   <div class="hero-intro"><p>Contact search is the most-used feature on ActiveCampaign's most-visited page, and the company wanted AI there. The starting direction combined basic and advanced search in one AI experience. I shaped it into two paths: basic search stayed familiar, while advanced search became the AI-first path. The AI shows how it read each request in plain language, and the original Boolean builder stays one click away. Within five days of the April 2026 launch, the segmentation agent ranked #1 among ActiveCampaign's AI agents by agent-triggering clicks.</p></div>
@@ -97,38 +97,44 @@
 
     <h3>What shipped</h3>
     <p>Basic search keeps keyword matching, with shortcut pills for common searches. The Advanced search button opens a separate state built around a prompt box. A link returns to basic search at any point.</p>
-    <h4>Keep basic search familiar</h4>
-    <p>Every page already had an AI generation prompt box with a gradient background, and consistency was a real argument for reusing it. I kept basic search visually distinct: the gradient belongs to advanced search, where AI works alongside the traditional builder.</p>
-    <div class="comparison-grid audience-look-grid"><figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/shipped-01-basic-search-entry.png" data-caption="Basic search with the Advanced search entry" aria-label="Enlarge image: Basic search with the Advanced search entry"><img src="assets/shipped-01-basic-search-entry.png" alt="Basic search box with an Advanced search entry and shortcut pills." loading="lazy"></button><figcaption>Basic search with the Advanced search entry</figcaption></figure>
-    <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/shipped-02-advanced-prompt.png" data-caption="Advanced search prompt" aria-label="Enlarge image: Advanced search prompt"><img src="assets/shipped-02-advanced-prompt.png" alt="Advanced search prompt with a gradient border and collapsed Segment conditions." loading="lazy"></button><figcaption>Advanced search prompt</figcaption></figure></div>
-
-    <h4>Keep classic Boolean search within reach</h4>
-    <p>Advanced search offers both paths: people can describe an audience in a prompt or expand Segment conditions and build it themselves with Boolean logic. Making Advanced search easier to find brings the classic workflow into view without requiring anyone to use AI.</p>
-    <figure class="advanced-flow-video" data-media="video" data-asset-status="ready" data-slot-id="classic-boolean-video" data-required="true">
-      <video controls autoplay muted loop playsinline preload="metadata" poster="assets/shipped-05-conditions-expanded.png" aria-label="Classic advanced search walkthrough showing how to build an audience with Boolean conditions.">
-        <source src="media/classic-boolean-search.mp4" type="video/mp4">
-        <p>Your browser cannot play this video. It shows the classic Boolean search flow.</p>
-      </video>
-      <figcaption>Classic advanced search: expand Segment conditions and build with Boolean logic.</figcaption>
-    </figure>
-
-    <h4>Make the AI's interpretation easy to check</h4>
-    <p>Marketers can describe an audience in their own words. The AI shows how it read the request as a sentence, alongside the conditions behind it, so people can check the interpretation before using the result.</p>
-    <h4>Use the Boolean builder as a way to learn</h4>
-    <p>Each prompt still generates Boolean logic in the builder. Seeing the logic built from their own words gives people a way into a feature they had found hard to use.</p>
-    <h4>Nudge people toward segments</h4>
-    <p>Save segment sits next to Save search. Segments scale better than tags and make reporting possible.</p>
-    <figure class="advanced-flow-video" data-media="video" data-asset-status="ready" data-slot-id="flow-video" data-required="true">
-      <video controls autoplay muted loop playsinline preload="metadata" poster="assets/shipped-02-advanced-prompt.png" aria-label="Happy path walkthrough of natural-language advanced search, from entering a prompt to viewing the generated audience.">
-        <source src="media/advanced-search-flow.mp4" type="video/mp4">
-        <p>Your browser cannot play this video. It shows the natural-language advanced search flow.</p>
-      </video>
-      <figcaption>The advanced-search happy path, from prompt to audience results.</figcaption>
-    </figure>
-    <h4>Plan for recovery when AI gets it wrong</h4>
-    <p>A system failure and a failed interpretation need different recoveries. If loading fails, the user sees a retry and keeps the query. If the AI cannot build a segment, the message says so and offers Active Intelligence for help. Both states keep the link back to basic search, so nobody gets stuck.</p>
-    <div class="comparison-grid audience-pair-grid"><figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/error-01-system-failure.png" data-caption="System failure: retry with the query kept" aria-label="Enlarge image: System failure: retry with the query kept"><img src="assets/error-01-system-failure.png" alt="System error state with a Try again link." loading="lazy"></button><figcaption>System failure: retry with the query kept</figcaption></figure>
-    <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/error-02-interpretation-failure.png" data-caption="Interpretation failure: get help from Active Intelligence" aria-label="Enlarge image: Interpretation failure: get help from Active Intelligence"><img src="assets/error-02-interpretation-failure.png" alt="Interpretation error state with an Ask Active Intelligence button." loading="lazy"></button><figcaption>Interpretation failure: get help from Active Intelligence</figcaption></figure></div>
+    <ol class="audience-decisions">
+      <li><h3>Keep basic search familiar</h3>
+        <p>Every page already had an AI generation prompt box with a gradient background, and consistency was a real argument for reusing it. I kept basic search visually distinct: the gradient belongs to advanced search, where AI works alongside the traditional builder.</p>
+        <div class="comparison-grid audience-look-grid"><figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/shipped-01-basic-search-entry.png" data-caption="Basic search with the Advanced search entry" aria-label="Enlarge image: Basic search with the Advanced search entry"><img src="assets/shipped-01-basic-search-entry.png" alt="Basic search box with an Advanced search entry and shortcut pills." loading="lazy"></button><figcaption>Basic search with the Advanced search entry</figcaption></figure>
+        <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/shipped-02-advanced-prompt.png" data-caption="Advanced search prompt" aria-label="Enlarge image: Advanced search prompt"><img src="assets/shipped-02-advanced-prompt.png" alt="Advanced search prompt with a gradient border and collapsed Segment conditions." loading="lazy"></button><figcaption>Advanced search prompt</figcaption></figure></div>
+      </li>
+      <li><h3>Keep classic Boolean search within reach</h3>
+        <p>Advanced search offers both paths: people can describe an audience in a prompt or expand Segment conditions and build it themselves with Boolean logic. Making Advanced search easier to find brings the classic workflow into view without requiring anyone to use AI.</p>
+        <figure class="advanced-flow-video" data-media="video" data-asset-status="ready" data-slot-id="classic-boolean-video" data-required="true">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="assets/shipped-05-conditions-expanded.png" aria-label="Classic advanced search walkthrough showing how to build an audience with Boolean conditions.">
+            <source src="media/classic-boolean-search.mp4" type="video/mp4">
+            <p>Your browser cannot play this video. It shows the classic Boolean search flow.</p>
+          </video>
+          <figcaption>Classic advanced search: expand Segment conditions and build with Boolean logic.</figcaption>
+        </figure>
+      </li>
+      <li><h3>Make the AI's interpretation easy to check</h3>
+        <p>Marketers can describe an audience in their own words. The AI shows how it read the request as a sentence, alongside the conditions behind it, so people can check the interpretation before using the result.</p>
+        <figure class="advanced-flow-video" data-media="video" data-asset-status="ready" data-slot-id="flow-video" data-required="true">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="assets/shipped-02-advanced-prompt.png" aria-label="Happy path walkthrough of natural-language advanced search, from entering a prompt to viewing the generated audience.">
+            <source src="media/advanced-search-flow.mp4" type="video/mp4">
+            <p>Your browser cannot play this video. It shows the natural-language advanced search flow.</p>
+          </video>
+          <figcaption>The advanced-search happy path, from prompt to audience results.</figcaption>
+        </figure>
+      </li>
+      <li><h3>Use the Boolean builder as a way to learn</h3>
+        <p>Each prompt still generates Boolean logic in the builder. Seeing the logic built from their own words gives people a way into a feature they had found hard to use.</p>
+      </li>
+      <li><h3>Nudge people toward segments</h3>
+        <p>Save segment sits next to Save search. Segments scale better than tags and make reporting possible.</p>
+      </li>
+      <li><h3>Plan for recovery when AI gets it wrong</h3>
+        <p>A system failure and a failed interpretation need different recoveries. If loading fails, the user sees a retry and keeps the query. If the AI cannot build a segment, the message says so and offers Active Intelligence for help. Both states keep the link back to basic search, so nobody gets stuck.</p>
+        <div class="comparison-grid audience-pair-grid"><figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/error-01-system-failure.png" data-caption="System failure: retry with the query kept" aria-label="Enlarge image: System failure: retry with the query kept"><img src="assets/error-01-system-failure.png" alt="System error state with a Try again link." loading="lazy"></button><figcaption>System failure: retry with the query kept</figcaption></figure>
+        <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/error-02-interpretation-failure.png" data-caption="Interpretation failure: get help from Active Intelligence" aria-label="Enlarge image: Interpretation failure: get help from Active Intelligence"><img src="assets/error-02-interpretation-failure.png" alt="Interpretation error state with an Ask Active Intelligence button." loading="lazy"></button><figcaption>Interpretation failure: get help from Active Intelligence</figcaption></figure></div>
+      </li>
+    </ol>
   </section>
 
   <section class="chapter wrap" id="alignment">

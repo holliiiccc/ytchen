@@ -1,10 +1,10 @@
 body.nielsen-case { font-size: 16px; line-height: 1.6; }
 body.nielsen-case { background: var(--bg); }
-.nielsen-case .hero h1 { font-size: clamp(48px, 4.6vw, 64px); }
+.nielsen-case .hero h1 { font-size: clamp(40px, 4vw, 56px); }
 .nielsen-case h2 { font-size: 32px; }
 .nielsen-case h3,
 .nielsen-case .outcome-list dt { font-size: 24px; }
-.nielsen-case .hero-intro p { font-size: 20px; }
+.nielsen-case .hero-intro p { font-size: 18px; }
 .nielsen-case .site-header { font-size: 16px; }
 .nielsen-case .site-header .identity img { width: 64px; height: 64px; }
 .nielsen-case .site-header nav a { font-size: 16px; font-weight: 400; color: #BAB86C; }
@@ -16,10 +16,10 @@ body.nielsen-case { background: var(--bg); }
 .nielsen-case .dialog-close { color: #BAB86C; }
 .nielsen-case .dialog-close:hover { color: #DEDD84; background: transparent; }
 .nielsen-case .dialog-close:active { color: #7C7B48; background: transparent; }
-.nielsen-case .eyebrow,
 .nielsen-case figcaption,
 .nielsen-case .project-facts dt,
 .nielsen-case .copyright { font-size: 14px; }
+.nielsen-case .eyebrow { font-size: 13px; }
 .nielsen-case .outcome-list dd,
 .nielsen-case .supporting-evidence > p { font-size: inherit; }
 /* Case-study refinements are isolated from the homepage and SMS preview. */
@@ -52,8 +52,8 @@ body.nielsen-case { background: var(--bg); }
 .nielsen-case .public-product { margin-inline: auto; }
 .nielsen-case .at-glance { max-width: 100%; margin: 28px 0 0; padding: 0; border: 0; }
 .nielsen-case .at-glance h2 { font-size: 24px; }
-.nielsen-case .at-glance ul { margin: 16px 0 0; padding-left: 24px; }
-.nielsen-case .at-glance li + li { margin-top: 8px; }
+.nielsen-case .at-glance ul { margin: 24px 0; padding-left: 24px; }
+.nielsen-case .at-glance li + li { margin-top: 12px; }
 .nielsen-case .chapter .image-open img { box-shadow: 0 12px 30px rgb(47 49 40 / 18%); }
 .nielsen-case .chapter { max-width: 1040px; margin-inline: auto; padding: 64px 0; }
 .nielsen-case #context { border-top: 1px solid var(--border); padding-top: 40px; }
@@ -107,11 +107,11 @@ body.nielsen-case { background: var(--bg); }
   .nielsen-case .testing-findings { grid-template-columns: 1fr; gap: 12px; }
   .nielsen-case .publisher-crop img { height: 220px; }
   body.nielsen-case { font-size: 16px; }
-  .nielsen-case .hero h1 { font-size: 36px; }
+  .nielsen-case .hero h1 { font-size: 32px; }
   .nielsen-case h2 { font-size: 28px; }
   .nielsen-case h3,
   .nielsen-case .outcome-list dt { font-size: 22px; }
-  .nielsen-case .hero-intro p { font-size: 18px; }
+  .nielsen-case .hero-intro p { font-size: 17px; }
   .nielsen-case .overview,
   .nielsen-case .chapter,
   .nielsen-case .turning-point,
@@ -132,6 +132,16 @@ body.nielsen-case { background: var(--bg); }
 }
 
 .nielsen-case:not(.sms-case) .hero-showcase > .wrap { padding-inline: 80px; }
+.nielsen-case:not(.sms-case) .monitor-bezel video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1434 / 896;
+  object-fit: cover;
+  border: 1px solid #454740;
+  border-radius: 7px 7px 0 0;
+  background: #242622;
+}
 
 .nielsen-case:not(.sms-case) :is(.publisher-focus, .image-open, .comparison-still) {
   background: transparent;
@@ -164,4 +174,22 @@ body.nielsen-case { background: var(--bg); }
   .nielsen-case:not(.sms-case) .supporting-evidence > .workflow-figure {
     width: calc(100% - 28px);
   }
+}
+
+/* Widen case-study hero copy and align its eyebrow and list styles. */
+.nielsen-case .case-hero { width: min(1200px, calc(100% - 96px)); margin: 0 auto; }
+.nielsen-case .case-hero > .wrap { width: 100%; }
+.nielsen-case .case-hero h1 { max-width: 1100px; }
+.nielsen-case .case-hero .hero-intro { max-width: 1100px; }
+.nielsen-case:not(.sms-case) .case-hero > div.wrap:last-of-type { width: min(1040px, calc(100% - 128px)); }
+.nielsen-case .story-list,
+.nielsen-case .chapter > ul,
+.nielsen-case .delivery-band ul { padding-left: 24px; margin-block: 24px; }
+.nielsen-case .story-list li + li,
+.nielsen-case .chapter > ul li + li,
+.nielsen-case .delivery-band ul li + li { margin-top: 12px; }
+@media (max-width: 700px) {
+  .nielsen-case .case-hero { width: calc(100% - 48px); }
+  .nielsen-case .case-hero .hero-intro { max-width: none; }
+  .nielsen-case:not(.sms-case) .case-hero > div.wrap:last-of-type { width: 100%; }
 }
