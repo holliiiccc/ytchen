@@ -91,4 +91,10 @@
 .portfolio-home .home-main .home-intro{padding-bottom:64px}
 @media(max-width:700px){.portfolio-home .home-main .home-intro{padding-bottom:40px}}
 
+/* The audience-search card uses motion to show the advanced-search flow. */
+.portfolio-home .featured-card-visual>picture{display:block}
+.portfolio-home .featured-card-visual>picture>img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 12px 28px rgb(0 0 0 / 18%);transition:transform 280ms cubic-bezier(.2,.75,.25,1);transform-origin:center}
+@media(hover:hover) and (pointer:fine){.portfolio-home .featured-card-visual>picture>img:hover{transform:translateY(-5px) scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.portfolio-home .featured-card-visual>picture>img,.portfolio-home .featured-card-visual>picture>img:hover{transform:none;transition:none}}
+
 .portfolio-home .sms-thumbnail{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 10px rgb(0 0 0 / 16%))}

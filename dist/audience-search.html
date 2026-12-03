@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a hidden feature into #1-clicked AI agent at launch | Holly Chen</title>
+<meta name="description" content="Case study: redesigning ActiveCampaign's contact search so advanced search became an AI-first path, and the segmentation agent ranked #1 among the company's AI agents by agent-triggering clicks in its first five days.">
+<meta property="og:type" content="article"><meta property="og:title" content="Turning a hidden feature into #1-clicked AI agent at launch"><meta property="og:description" content="How I split basic and advanced contact search so AI went where it helped, and the segmentation agent ranked #1 among ActiveCampaign's AI agents by agent-triggering clicks in its first five days."><meta property="og:image" content="assets/shipped-02-advanced-prompt.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/lato-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261104-nav"><link rel="stylesheet" href="nielsen-planning.css?v=20261202-approved"><link rel="stylesheet" href="audience-search.css?v=20261203-published">
+<script src="app.js" defer></script><script src="audience-search-media.js" defer></script>
+</head>
+<body class="nielsen-case audience-case">
+<a class="skip" href="#main">Skip to case study</a>
+<header class="site-header wrap"><a class="identity" href="index.html" aria-label="Holly Chen home"><img src="assets/hc-logo.webp" width="64" height="64" alt=""></a><nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="about.html">About</a></nav></header>
+
+
+
+
+
+
+<header id="top" class="hero wrap audience-title">
+  <p class="eyebrow">ActiveCampaign · B2B SaaS · AI search</p>
+  <h1 id="title">Turning a hidden feature into #1-clicked AI agent at launch</h1>
+  <div class="hero-intro"><p>Contact search is the most-used feature on ActiveCampaign's most-visited page, and the company wanted AI there. The starting direction combined basic and advanced search in one AI experience. I shaped it into two paths: basic search stayed familiar, while advanced search became the AI-first path. The AI shows how it read each request in plain language, and the original Boolean builder stays one click away. Within five days of the April 2026 launch, the segmentation agent ranked #1 among ActiveCampaign's AI agents by agent-triggering clicks.</p></div>
+
+  </header>
+<section id="hero" class="audience-hero" aria-label="Hero image">
+    <figure class="evidence-figure" data-media="video" data-asset-status="ready" data-hero>
+      <video controls autoplay muted loop playsinline preload="metadata" poster="assets/shipped-02-advanced-prompt.png" aria-label="Happy path walkthrough of natural-language advanced search, from entering a prompt to viewing the generated audience.">
+        <source src="media/advanced-search-flow.mp4" type="video/mp4">
+        <p>Your browser cannot play this video. It shows the natural-language advanced search flow.</p>
+      </video>
+    </figure>
+  </section>
+<section class="project-summary wrap" aria-label="Project summary"><dl class="project-facts">
+<div><dt>Role</dt><dd>Senior product designer; sole designer on the redesign</dd></div>
+<div><dt>Duration</dt><dd>About 1.5 months</dd></div>
+<div><dt>Team</dt><dd>Product manager and engineers, with design critique from a staff designer and approvals from the VP of Product and the CPO</dd></div>
+<div><dt>Delivery</dt><dd>Launched April 2026, followed by post-launch testing</dd></div>
+</dl><section class="at-glance" aria-label="At a glance"><h2>At a glance</h2>
+  <ul>
+    <li>Starting point: exploring how AI could fit into contact search.</li>
+    <li>My move: keep basic search as it was, make advanced search AI-first, show how the AI read each request, and nudge people to save a search as a segment.</li>
+    <li>How it got approved: I aligned with the PM on mock-ups and a prototype, then presented the prototype to leadership.</li>
+    <li>Beyond the design: I standardized our research workflow with Enterpret and Claude, then packaged it into a Claude skill for the product team.</li>
+  </ul>
+
+</section><hr class="summary-divider" aria-hidden="true"></section>
+
+<main id="main">
+<article class="case-study">
+
+  
+  <section class="chapter wrap" id="context">
+    <h2>Starting point</h2>
+    <p>Contacts is the most-visited page in the platform, and search is the most-used feature on it, according to product analytics. That made it the place where the product manager wanted AI to show results quickly, and everyone on the team supported the idea.</p>
+    <p>The feature itself was old. Contact search had barely changed in years. Its advanced mode, a Boolean builder for creating segments, sat behind an entry point that many users never found, and feedback said it was hard to use.</p>
+    <h3>Design challenge</h3>
+    <p>The starting direction brought basic and advanced contact search into one AI-driven experience. But the existing page served two different needs: quickly finding a contact and building a segment with Boolean conditions. I wanted to keep the simple path familiar while making advanced search easier to reach and use.</p>
+    <p>That shifted the problem from “How do we add AI to contact search?” to “Where can AI help people build an audience without getting in the way of finding a contact?”</p>
+    <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/inherited-proposal.png" data-caption="An early concept for an AI-first contact search experience." aria-label="Enlarge image: An early concept for an AI-first contact search experience."><img src="assets/inherited-proposal.png" alt="Early concept for an AI-first contact search experience, with a chat-style panel beside a contact list." loading="lazy"></button><figcaption>An early concept for an AI-first contact search experience.</figcaption></figure>
+    <div class="context-evidence-grid"><figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/user-crop-legacy-contact-list.webp" data-caption="The earlier Contacts page" aria-label="Enlarge image: The earlier Contacts page"><img src="assets/user-crop-legacy-contact-list.webp" alt="Earlier Contacts page showing a contact list, search field and contact-management navigation." loading="lazy"></button><figcaption>The earlier Contacts page</figcaption></figure>
+    <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/user-crop-legacy-search-entry.webp" data-caption="Advanced Search in the original contact search menu" aria-label="Enlarge image: Advanced Search in the original contact search menu"><img src="assets/user-crop-legacy-search-entry.webp" alt="Earlier contact search menu with Advanced Search highlighted above Saved Searches." loading="lazy"></button><figcaption>Advanced Search in the original contact search menu</figcaption></figure></div>
+    <p class="context-timeline">The timeline was tight: about a month and a half. The product manager and I agreed to treat the launch as an experiment: ship, watch the data and feedback, and keep iterating.</p>
+
+    
+    
+  </section>
+
+  
+  
+  <section class="chapter wrap" id="research">
+    <h2>Research</h2>
+    <p>To understand where AI might help, I synthesized existing customer feedback in Enterpret, which gathers feedback from calls, support tickets and community posts, alongside Pendo usage data.</p>
+    <ul>
+      <li><strong>Feedback -</strong> People found the segment builder's Boolean logic hard to use, and some audience searches were difficult to build. This pointed to an opportunity for AI to help people describe the audience they wanted in plain language.</li>
+      <li><strong>Usage -</strong> Pendo data showed contact search was the most-used feature on the page. People organized contacts with tags more often than with segments. Because segments scale better and make reporting possible, I wanted to encourage people to save a search as a segment.</li>
+    </ul>
+    <p>The research workflow also produced something reusable. I built a Claude skill that turns Enterpret and Pendo data into a research synthesis, and shared the workflow with the rest of the design team.</p>
+  </section>
+
+  
+  <section class="chapter wrap" id="explorations">
+    <h2>Basic vs. advanced search</h2>
+    <p>Research pointed to two different jobs: quickly finding a contact and building an audience. I explored how people could move between those modes, then designed each path to match its purpose.</p>
+
+    <h3>Choosing how to move between modes</h3>
+    <p>I explored several ways of switching inside the prompt box. Each one stopped working once I considered everything advanced search holds: conditions, the AI's explanation and the save actions. The box would keep growing. I chose a separate advanced-search state, reached by a button, with a link back to basic search. That was a judgment call I had not tested, which is one reason we launched as an experiment.</p>
+    <div class="comparison-grid audience-mode-grid"><figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/user-crop-mode-dropdown-top-left.webp" data-caption="Mode dropdown, top left" aria-label="Enlarge image: Mode dropdown, top left"><img src="assets/user-crop-mode-dropdown-top-left.webp" alt="Exploration of a mode dropdown at the top left of the prompt box, showing Active Intelligence, Contact search and Advanced search." loading="lazy"></button><figcaption>Mode dropdown, top left</figcaption></figure>
+    <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/user-crop-mode-dropdown-bottom-left.webp" data-caption="Mode dropdown, bottom left" aria-label="Enlarge image: Mode dropdown, bottom left"><img src="assets/user-crop-mode-dropdown-bottom-left.webp" alt="Exploration of a mode dropdown at the bottom left of the prompt box, showing Active Intelligence, Contact search and Advanced search." loading="lazy"></button><figcaption>Mode dropdown, bottom left</figcaption></figure>
+    <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/user-crop-mode-segmented-control.webp" data-caption="Segmented control" aria-label="Enlarge image: Segmented control"><img src="assets/user-crop-mode-segmented-control.webp" alt="Exploration of a segmented control with search, sparkle and people icons." loading="lazy"></button><figcaption>Segmented control</figcaption></figure>
+    <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/user-crop-mode-tabs.webp" data-caption="Tabs" aria-label="Enlarge image: Tabs"><img src="assets/user-crop-mode-tabs.webp" alt="Exploration showing Active Intelligence, Contact search and Advanced search as tabs above the prompt box." loading="lazy"></button><figcaption>Tabs</figcaption></figure>
+    <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/user-crop-mode-advanced-search-toggle.webp" data-caption="Advanced-search toggle" aria-label="Enlarge image: Advanced-search toggle"><img src="assets/user-crop-mode-advanced-search-toggle.webp" alt="Exploration of a plain Find contacts search box with shortcut pills and an Advanced search toggle." loading="lazy"></button><figcaption>Advanced-search toggle</figcaption></figure>
+    <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/user-crop-search-explore-prompt.webp" data-caption="Separate mode button" aria-label="Enlarge image: Separate mode button"><img src="assets/user-crop-search-explore-prompt.webp" alt="Exploration of a Search or explore your audience prompt with shortcut suggestions, a separate search button and submit arrow." loading="lazy"></button><figcaption>Separate mode button</figcaption></figure></div>
+
+    <h3>What shipped</h3>
+    <p>Basic search keeps keyword matching, with shortcut pills for common searches. The Advanced search button opens a separate state built around a prompt box. A link returns to basic search at any point.</p>
+    <h4>Keep basic search familiar</h4>
+    <p>Every page already had an AI generation prompt box with a gradient background, and consistency was a real argument for reusing it. I kept basic search visually distinct: the gradient belongs to advanced search, where AI works alongside the traditional builder.</p>
+    <div class="comparison-grid audience-look-grid"><figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/shipped-01-basic-search-entry.png" data-caption="Basic search with the Advanced search entry" aria-label="Enlarge image: Basic search with the Advanced search entry"><img src="assets/shipped-01-basic-search-entry.png" alt="Basic search box with an Advanced search entry and shortcut pills." loading="lazy"></button><figcaption>Basic search with the Advanced search entry</figcaption></figure>
+    <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/shipped-02-advanced-prompt.png" data-caption="Advanced search prompt" aria-label="Enlarge image: Advanced search prompt"><img src="assets/shipped-02-advanced-prompt.png" alt="Advanced search prompt with a gradient border and collapsed Segment conditions." loading="lazy"></button><figcaption>Advanced search prompt</figcaption></figure></div>
+
+    <h4>Keep classic Boolean search within reach</h4>
+    <p>Advanced search offers both paths: people can describe an audience in a prompt or expand Segment conditions and build it themselves with Boolean logic. Making Advanced search easier to find brings the classic workflow into view without requiring anyone to use AI.</p>
+    <figure class="advanced-flow-video" data-media="video" data-asset-status="ready" data-slot-id="classic-boolean-video" data-required="true">
+      <video controls autoplay muted loop playsinline preload="metadata" poster="assets/shipped-05-conditions-expanded.png" aria-label="Classic advanced search walkthrough showing how to build an audience with Boolean conditions.">
+        <source src="media/classic-boolean-search.mp4" type="video/mp4">
+        <p>Your browser cannot play this video. It shows the classic Boolean search flow.</p>
+      </video>
+      <figcaption>Classic advanced search: expand Segment conditions and build with Boolean logic.</figcaption>
+    </figure>
+
+    <h4>Make the AI's interpretation easy to check</h4>
+    <p>Marketers can describe an audience in their own words. The AI shows how it read the request as a sentence, alongside the conditions behind it, so people can check the interpretation before using the result.</p>
+    <h4>Use the Boolean builder as a way to learn</h4>
+    <p>Each prompt still generates Boolean logic in the builder. Seeing the logic built from their own words gives people a way into a feature they had found hard to use.</p>
+    <h4>Nudge people toward segments</h4>
+    <p>Save segment sits next to Save search. Segments scale better than tags and make reporting possible.</p>
+    <figure class="advanced-flow-video" data-media="video" data-asset-status="ready" data-slot-id="flow-video" data-required="true">
+      <video controls autoplay muted loop playsinline preload="metadata" poster="assets/shipped-02-advanced-prompt.png" aria-label="Happy path walkthrough of natural-language advanced search, from entering a prompt to viewing the generated audience.">
+        <source src="media/advanced-search-flow.mp4" type="video/mp4">
+        <p>Your browser cannot play this video. It shows the natural-language advanced search flow.</p>
+      </video>
+      <figcaption>The advanced-search happy path, from prompt to audience results.</figcaption>
+    </figure>
+    <h4>Plan for recovery when AI gets it wrong</h4>
+    <p>A system failure and a failed interpretation need different recoveries. If loading fails, the user sees a retry and keeps the query. If the AI cannot build a segment, the message says so and offers Active Intelligence for help. Both states keep the link back to basic search, so nobody gets stuck.</p>
+    <div class="comparison-grid audience-pair-grid"><figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/error-01-system-failure.png" data-caption="System failure: retry with the query kept" aria-label="Enlarge image: System failure: retry with the query kept"><img src="assets/error-01-system-failure.png" alt="System error state with a Try again link." loading="lazy"></button><figcaption>System failure: retry with the query kept</figcaption></figure>
+    <figure class="evidence-figure"><button class="image-open" type="button" data-image="assets/error-02-interpretation-failure.png" data-caption="Interpretation failure: get help from Active Intelligence" aria-label="Enlarge image: Interpretation failure: get help from Active Intelligence"><img src="assets/error-02-interpretation-failure.png" alt="Interpretation error state with an Ask Active Intelligence button." loading="lazy"></button><figcaption>Interpretation failure: get help from Active Intelligence</figcaption></figure></div>
+  </section>
+
+  <section class="chapter wrap" id="alignment">
+    <h2>Alignment and handoff</h2>
+    <p>I worked through mock-ups and a prototype with the product manager first, so we agreed on the direction before it reached anyone else. I then presented the prototype to leadership, and the VP of Product and the CPO approved it.</p>
+    <p>Engineering joined the conversation along the way to refine the design and work through constraints. That led to minor changes, such as button placement.</p>
+  </section>
+
+  
+  <section class="chapter wrap" id="after-launch">
+    <h2>After launch: feedback shaped the next steps</h2>
+    <p>We treated the launch as an experiment. Post-launch feedback surfaced two discoverability issues. The first led to an A/B test to make the Boolean builder easier to find. The second became a saved-search improvement proposal.</p>
+
+    <h3>Boolean builder discoverability (A/B test)</h3>
+    <p>Collapsing the builder by default had steered people toward the AI prompt box. It also hid the manual option, and users could not find it. I set up an A/B test of two fixes. Variant A renamed the section from Segment conditions to Build with segment conditions. Variant B added a line of help text: Expand segment conditions to manually configure your search. I implemented the change myself with Cursor. I moved to other projects in June, before the test had enough data to choose between them.</p>
+
+    
+    <div class="comparison-grid audience-pair-grid"><figure class="evidence-figure" ><button class="image-open" type="button" data-image="assets/followup-01-variant-a-rename.png" data-caption="Variant A: renamed section" aria-label="Enlarge image: Variant A: renamed section"><img src="assets/followup-01-variant-a-rename.png" alt="Variant A: the collapsed section renamed Build with segment conditions." loading="lazy"></button><figcaption>Variant A: renamed section</figcaption></figure>
+    <figure class="evidence-figure" ><button class="image-open" type="button" data-image="assets/followup-02-variant-b-help-text.png" data-caption="Variant B: added help text" aria-label="Enlarge image: Variant B: added help text"><img src="assets/followup-02-variant-b-help-text.png" alt="Variant B: the Segment conditions section with help text reading Expand segment conditions to manually configure your search." loading="lazy"></button><figcaption>Variant B: added help text</figcaption></figure></div>
+
+    <h3>Saved searches: proposal</h3>
+    <p>Saved searches lived inside the Advanced search dropdown, where users often missed them. I proposed showing recent searches when the search bar gets focus, with a Saved searches button in the toolbar and a delete action on hover. The team prioritized segment reporting, so this proposal was not built.</p>
+
+    
+    <figure data-media="video" data-asset-status="ready" data-slot-id="saved-search-original-video" data-required="false">
+      <video controls autoplay muted loop playsinline preload="metadata">
+        <source src="media/original-saved-searches.mp4" type="video/mp4">
+        <p>Your browser cannot play this video.</p>
+      </video>
+      <figcaption>Existing saved-search flow.</figcaption>
+    </figure>
+    <figure data-media="video" data-asset-status="ready" data-slot-id="saved-search-fast-follow-video" data-required="false">
+      <video controls autoplay muted loop playsinline preload="metadata">
+        <source src="media/saved-search-proposal-prototype.mp4" type="video/mp4">
+        <p>Your browser cannot play this video.</p>
+      </video>
+      <figcaption>Saved-search proposal prototype.</figcaption>
+    </figure>
+  </section>
+
+  
+  <section class="delivery-band" id="outcome"><div class="wrap">
+    <h2>Outcome</h2>
+    <p>Within five days of the April 2026 launch, the segmentation agent ranked #1 among ActiveCampaign's AI agents by agent-triggering clicks. That measures early engagement. I do not have retention or revenue data.</p>
+    <p>ActiveCampaign's <a href="https://help.activecampaign.com/hc/en-us/articles/221324527-How-does-contact-management-work-in-ActiveCampaign#h_01KXKMV79EAQD02CEZ0VP9DVE9" target="_blank" rel="noopener noreferrer">contact-management documentation</a> covers the updated Contacts page.</p>
+    
+
+    <h3>What I planned to measure next</h3>
+    <p>The product manager and I treated the launch as an experiment. These are the measures I planned, each tied to a decision:</p>
+    <ul>
+      <li>How many users switch to Active Intelligence and how many stay on contact search, and how often they switch back.</li>
+      <li>When people leave Active Intelligence. Leaving at page load points to a discoverability or trust problem. Leaving after typing a query and waiting points to a performance problem.</li>
+      <li>What people type in each mode, to decide whether automatic routing between them is worth building.</li>
+    </ul>
+
+    
+    <h3>Reflection</h3>
+    <p>Two calls in this project were judgment, not evidence: the button as the way into advanced search, and collapsing the Boolean builder by default. Both were reasonable bets for a launch designed to learn, and the follow-up showed what the second one cost. Next I would start with the measures above, then weigh the saved-search proposal against segment reporting with that data in hand.</p>
+  </div></section>
+
+</article></main>
+<footer class="site-footer"><div class="wrap"><nav aria-label="Case study navigation"><a class="button button--secondary" href="index.html#work">Back<span class="sr-only"> to selected work</span></a></nav><p class="copyright">Copyright © 2026 Holly Chen. All Rights Reserved.</p></div></footer>
+<dialog id="image-dialog" aria-label="Enlarged project image"><button type="button" class="dialog-close" aria-label="Close enlarged image">×</button><div class="dialog-image-wrap" tabindex="0" aria-label="Enlarged image, scroll to explore"><img id="dialog-image" alt=""></div><p id="dialog-caption"></p></dialog>
+
+
+
+
+
+
+</body>
+</html>
